@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学信档案</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <style>
+    body {
+      margin: 0;
+      background: #f5f6f7;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial;
+      color: #333;
+    }
+
+    /* 顶部 */
+    .nav {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      font-size: 17px;
+      font-weight: 500;
+      border-bottom: 1px solid #eee;
+      position: relative;
+    }
+    .nav .back {
+      position: absolute;
+      left: 12px;
+      font-size: 22px;
+      color: #333;
+    }
+
+    .green-bar {
+      background: #2bb58a;
+      color: #fff;
+      text-align: center;
+      padding: 12px 0;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .container {
+      padding: 16px;
+    }
+
+    /* 标题行 */
+    .row-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 500;
+      margin: 18px 0 10px;
+    }
+
+    .row-title .hint {
+      font-size: 13px;
+      font-weight: normal;
+      color: #999;
+    }
+
+    .row-title .bind {
+      color: #2bb58a;
+      margin-left: 6px;
+    }
+
+    /* 卡片 */
+    .card {
+      border-radius: 12px;
+      padding: 16px;
+      color: #fff;
+      position: relative;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+      margin-bottom: 14px;
+    }
+
+    .green {
+      background: linear-gradient(135deg, #32c49a, #27a87d);
+    }
+
+    .blue {
+      background: linear-gradient(135deg, #5fa7ff, #3d82f0);
+    }
+
+    .deep-blue {
+      background: linear-gradient(135deg, #5b74e8, #4458c7);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card-sub {
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    .tag {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      background: rgba(255,255,255,0.28);
+      padding: 4px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+    }
+
+    /* 信息框 */
+    .info-box {
+  background: #fff;
+  border-radius: 12px;
+  height: 160px;
+  margin-bottom: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.no-data {
+  text-align: center;
+  padding: 0 28px;
+}
+
+.no-data-title {
+  font-size: 16px;
+  font-weight: 500; /* 从 600 降到 500，更接近学信网 */
+  color: #333333;
+  letter-spacing: 0.2px; /* 轻微收紧，避免显粗 */
+  margin-bottom: 10px;
+}
+
+.no-data-desc {
+  font-size: 13px;
+  line-height: 1.55; /* 略微收紧，更像原生 */
+  font-weight: 400;
+  color: #9aa0a6;
+}
+    /* iPhone 外框比例锁定 */
+    .phone-wrapper {
+      max-width: 390px;           /* iPhone 12/13/14 宽度 */
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #f5f6f7;
+    }
+
+</style>
+</head>
+<body>
+
+  <!-- iPhone 视觉容器 -->
+  <div class="phone-wrapper">
+
+  <div class="nav">
+    <div class="back">×</div>
+    学信档案
+  </div>
+
+  <div class="green-bar">高等教育信息</div>
+
+  <div class="container">
+
+    <!-- 学籍信息 -->
+    <div class="row-title">
+      <span>学籍信息（1）</span>
+      <span class="hint">还有学籍没有显示出来？<span class="bind">尝试绑定</span></span>
+    </div>
+    <div class="card green">
+      <div class="card-title" contenteditable="true">武汉学院</div>
+      <div class="card-sub" contenteditable="true">会计学 ｜ 普通全日制</div>
+      <div class="tag">本科</div>
+    </div>
+
+    <!-- 学历信息 -->
+    <div class="row-title">
+      <span>学历信息（1）</span>
+      <span class="hint">还有学历没有显示出来？<span class="bind">尝试绑定</span></span>
+    </div>
+    <div class="card blue">
+      <div class="card-title" contenteditable="true">武汉学院</div>
+      <div class="card-sub" contenteditable="true">会计学 ｜ 普通全日制</div>
+      <div class="tag">本科</div>
+    </div>
+
+    <!-- 学位信息 -->
+    <div class="row-title">
+      <span>学位信息（1）</span>
+      <span class="hint">还有学位没有显示出来？<span class="bind">尝试绑定</span></span>
+    </div>
+    <div class="card deep-blue">
+      <div class="card-title" contenteditable="true">武汉学院</div>
+      <div class="card-sub" contenteditable="true">管理学学士学位</div>
+      <div class="tag">学士</div>
+    </div>
+
+    <!-- 考研信息 -->
+    <div class="row-title">
+      <span>考研信息</span>
+    </div>
+    <div class="info-box">
+      <strong><div class="no-data">
+  <div class="no-data-title">您没有考研信息！</div>
+  <div class="no-data-desc">您目前没有考研信息，系统提供2006年以来入学的硕士研究生报名和成绩数据。</div>
+</div>
+    </div>
+
+  </div>
+
+  </div>
+
+</body>
+</html>
